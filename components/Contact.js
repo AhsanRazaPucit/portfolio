@@ -6,7 +6,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section">
       <Reveal>
-        <div className="card relative overflow-hidden p-10 text-center md:p-16">
+        <div data-flat className="card relative overflow-hidden p-10 text-center md:p-16">
           {/* Glow accents */}
           <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-accent-violet/30 blur-[100px]" />
           <div className="pointer-events-none absolute -bottom-24 right-10 h-56 w-56 rounded-full bg-accent-pink/20 blur-[100px]" />
