@@ -5,96 +5,136 @@
 :root {
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", "Fira Code", monospace;
+  /* Live cursor position for the spotlight (updated in Spotlight.js) */
+  --mx: 50%;
+  --my: 50%;
+}
+
+* {
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: 96px;
 }
 
 body {
-  background-color: #07070c;
-  color: #e7e7ef;
+  background-color: #060609;
+  color: #e9e9f1;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
-/* ---- Selection ---- */
 ::selection {
-  background: rgba(124, 58, 237, 0.4);
+  background: rgba(139, 92, 246, 0.45);
   color: #fff;
 }
 
-/* ---- Custom scrollbar ---- */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #07070c;
+  background: #060609;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(#7c3aed, #ec4899);
+  background: linear-gradient(#8b5cf6, #ec4899);
   border-radius: 10px;
+  border: 2px solid #060609;
 }
 
 @layer components {
-  /* Gradient text */
+  /* ---------- Text gradients ---------- */
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #a78bfa 0%, #22d3ee 50%, #ec4899 100%);
+    background-image: linear-gradient(120deg, #c4b5fd 0%, #67e8f9 45%, #f0abfc 100%);
   }
-
   .text-gradient-soft {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #c4b5fd, #f0abfc);
+    background-image: linear-gradient(120deg, #a78bfa, #f0abfc);
   }
 
-  /* Glass card */
+  /* ---------- Glass surfaces ---------- */
   .glass {
-    background: rgba(18, 18, 29, 0.6);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(17, 17, 27, 0.55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  /* Section wrapper */
+  /* Card with an animated gradient border that lights up on hover */
+  .card {
+    position: relative;
+    border-radius: 1.5rem;
+    background: rgba(15, 15, 24, 0.6);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s, box-shadow 0.4s;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(130deg, rgba(139, 92, 246, 0.6), rgba(34, 211, 238, 0.35), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s;
+    pointer-events: none;
+  }
+  .card:hover {
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 20px 60px -20px rgba(139, 92, 246, 0.35);
+  }
+  .card:hover::before {
+    opacity: 1;
+  }
+
+  /* ---------- Section ---------- */
   .section {
     @apply mx-auto w-full max-w-6xl px-6 py-24 md:py-32;
   }
 
-  /* Pill / chip */
+  /* ---------- Chips ---------- */
   .chip {
-    @apply inline-flex items-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-white/80;
+    @apply inline-flex items-center rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-white/75 transition-all;
+  }
+  .chip:hover {
+    @apply -translate-y-0.5 border-accent-violet/50 text-white;
   }
 
-  /* Primary gradient button */
+  /* ---------- Buttons ---------- */
   .btn-primary {
     @apply relative inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium text-white transition-all duration-300;
-    background: linear-gradient(135deg, #7c3aed, #ec4899);
-    box-shadow: 0 8px 30px -8px rgba(124, 58, 237, 0.6);
+    background: linear-gradient(130deg, #8b5cf6, #ec4899);
+    box-shadow: 0 10px 34px -10px rgba(139, 92, 246, 0.7);
   }
   .btn-primary:hover {
-    box-shadow: 0 10px 40px -6px rgba(236, 72, 153, 0.6);
+    box-shadow: 0 14px 44px -8px rgba(236, 72, 153, 0.65);
     transform: translateY(-2px);
   }
-
-  /* Ghost button */
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 py-3 font-medium text-white/90 transition-all duration-300 hover:border-white/30 hover:bg-white/10;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 font-medium text-white/90 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/10;
   }
 
-  /* Eyebrow label above section titles */
+  /* ---------- Eyebrow ---------- */
   .eyebrow {
-    @apply mb-3 inline-flex items-center gap-2 font-mono text-sm uppercase tracking-[0.2em] text-accent-violet;
+    @apply mb-3 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-accent-violet;
   }
 }
 
-/* ---- Scroll reveal ---- */
+/* ---------- Scroll reveal ---------- */
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 .reveal.is-visible {
@@ -102,17 +142,51 @@ body {
   transform: translateY(0);
 }
 
-/* ---- Decorative grid background ---- */
+/* ---------- Decorative grid ---------- */
 .grid-bg {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 60% at 50% 0%, #000 35%, transparent 100%);
 }
 
-/* Respect reduced motion */
+/* ---------- Film grain overlay ---------- */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.035;
+}
+
+/* ---------- Cursor spotlight ---------- */
+.spotlight {
+  background: radial-gradient(
+    600px circle at var(--mx) var(--my),
+    rgba(139, 92, 246, 0.08),
+    transparent 45%
+  );
+}
+
+/* ---------- Marquee ---------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -122,9 +196,11 @@ body {
     transform: none;
     transition: none;
   }
+  .marquee-track,
   .animate-float,
   .animate-spin-slow,
-  .animate-gradient-x {
+  .animate-gradient-x,
+  .animate-fade-up {
     animation: none !important;
   }
 }
