@@ -1,21 +1,15 @@
-// Fixed decorative background: aurora blobs + grid + film grain. Purely visual.
+// Quiet, single-accent background. One faint warm glow up top, a whisper of grain.
 export default function Background() {
   return (
-    <div className="pointer-events-none fixed inset-0 -z-20 overflow-hidden">
-      {/* Grid overlay */}
-      <div className="absolute inset-0 grid-bg" />
-
-      {/* Aurora gradient blobs */}
-      <div className="absolute -top-48 left-1/2 h-[560px] w-[560px] -translate-x-1/2 rounded-full bg-accent-violet/25 blur-[150px]" />
-      <div className="absolute top-1/4 -left-40 h-[460px] w-[460px] rounded-full bg-accent-cyan/12 blur-[160px]" />
-      <div className="absolute top-2/3 -right-40 h-[500px] w-[500px] rounded-full bg-accent-pink/14 blur-[160px]" />
-      <div className="absolute bottom-0 left-1/3 h-[420px] w-[420px] rounded-full bg-indigo-600/10 blur-[150px]" />
-
-      {/* Film grain */}
-      <div className="grain absolute inset-0" />
-
-      {/* Vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_50%,rgba(6,6,9,0.9)_100%)]" />
+    <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div className="absolute -top-56 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-gold/[0.05] blur-[160px]" />
+      <div
+        className="absolute inset-0 opacity-[0.025]"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
+        }}
+      />
     </div>
   );
 }

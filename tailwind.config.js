@@ -5,46 +5,45 @@ module.exports = {
     "./components/**/*.{js,jsx,ts,tsx,mdx}",
   ],
   theme: {
+    // Semantic tokens only — components never use raw hex.
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "var(--font-sans)", "sans-serif"],
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       colors: {
-        bg: {
-          DEFAULT: "#07070c",
-          soft: "#0d0d16",
-          card: "#12121d",
+        ink: {
+          DEFAULT: "#0a0b0d", // page
+          raised: "#121316", // panels
+          high: "#17191d", // hover / higher surfaces
         },
-        accent: {
-          DEFAULT: "#7c3aed",
-          cyan: "#22d3ee",
-          pink: "#ec4899",
-          violet: "#8b5cf6",
+        paper: {
+          DEFAULT: "#ece9e2", // primary text (warm off-white)
+          dim: "#a6a39b", // secondary text
+          faint: "#8b887f", // tertiary / mono labels (>=4.5:1 on ink)
         },
+        gold: {
+          DEFAULT: "#f0b429", // the single signal accent
+          deep: "#c8891f",
+        },
+        ok: "#5fb47f", // status only
+        line: "rgba(240,238,230,0.10)",
+        "line-strong": "rgba(240,238,230,0.17)",
       },
       keyframes: {
-        "fade-up": {
-          "0%": { opacity: "0", transform: "translateY(24px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
+        enter: {
+          from: { opacity: "0", transform: "translateY(12px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
         },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-14px)" },
-        },
-        "spin-slow": {
-          to: { transform: "rotate(360deg)" },
-        },
-        "gradient-x": {
-          "0%, 100%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" },
+        blink: {
+          "0%, 49%": { opacity: "1" },
+          "50%, 100%": { opacity: "0" },
         },
       },
       animation: {
-        "fade-up": "fade-up 0.7s ease-out forwards",
-        float: "float 6s ease-in-out infinite",
-        "spin-slow": "spin-slow 24s linear infinite",
-        "gradient-x": "gradient-x 6s ease infinite",
+        enter: "enter 0.6s cubic-bezier(0.23,1,0.32,1) both",
+        blink: "blink 1.1s step-end infinite",
       },
     },
   },

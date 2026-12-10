@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-// Thin gradient bar at the very top that fills as you scroll.
+// Thin gold bar at the very top that fills as you scroll.
 export default function ScrollProgress() {
   const [progress, setProgress] = useState(0);
 
@@ -18,10 +18,10 @@ export default function ScrollProgress() {
   }, []);
 
   return (
-    <div className="fixed inset-x-0 top-0 z-[60] h-0.5 bg-transparent">
+    <div className="fixed inset-x-0 top-0 z-[70] h-px bg-transparent">
       <div
-        className="h-full bg-gradient-to-r from-accent-violet via-accent-cyan to-accent-pink transition-[width] duration-150"
-        style={{ width: `${progress * 100}%` }}
+        className="h-full bg-gold"
+        style={{ width: `${progress * 100}%`, transition: "width 120ms linear" }}
       />
     </div>
   );

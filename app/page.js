@@ -1,7 +1,5 @@
 import Background from "@/components/Background";
-import Spotlight from "@/components/Spotlight";
 import Cursor from "@/components/Cursor";
-import CardFX from "@/components/CardFX";
 import ScrollProgress from "@/components/ScrollProgress";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
@@ -17,9 +15,7 @@ export default function Home() {
   return (
     <>
       <Background />
-      <Spotlight />
       <Cursor />
-      <CardFX />
       <ScrollProgress />
       <Navbar />
       <main>
