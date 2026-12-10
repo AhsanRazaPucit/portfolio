@@ -23,7 +23,7 @@ export default function Navbar() {
       <nav className="wrap flex h-16 items-center justify-between">
         <a href="#top" className="font-display text-[17px] font-medium tracking-tight text-paper">
           {profile.name}
-          <span className="text-gold">.</span>
+          <span className="text-accent">.</span>
         </a>
 
         <ul className="hidden items-center gap-7 md:flex">
@@ -35,7 +35,7 @@ export default function Navbar() {
             </li>
           ))}
           <li>
-            <a href={`mailto:${profile.email}`} className="btn btn-gold !px-4 !py-2 !text-[14px]">
+            <a href={`mailto:${profile.email}`} className="btn btn-accent !px-4 !py-2 !text-[14px]">
               Get in touch
             </a>
           </li>
